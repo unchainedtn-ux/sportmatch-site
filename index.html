@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SportMatch – Trouve ton partenaire de sport</title>
+<meta name="description" content="SportMatch met en relation des sportifs selon leur sport, leur niveau, leurs disponibilités et la distance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F8F5;
+    --ink: #16202A;
+    --muted: #55606B;
+    --line: #DCE0DA;
+    --orange: #F2641E;
+    --lime: #A8D530;
+    --tint: #EEF1EA;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #11171D; --ink: #E9EDE6; --muted: #A3ADB5;
+      --line: #2A333B; --tint: #182028;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #11171D; --ink: #E9EDE6; --muted: #A3ADB5;
+    --line: #2A333B; --tint: #182028;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Barlow", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem; line-height: 1.65;
+  }
+  a { color: inherit; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 2px; }
+
+  header.top {
+    border-bottom: 6px solid var(--lime);
+    padding: 1.25rem 1.25rem 0;
+  }
+  .top-inner { max-width: 68rem; margin: 0 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1rem; }
+  .brand { font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+  .brand span { color: var(--orange); }
+  nav.site a { margin-left: 1rem; font-size: .95rem; color: var(--muted); }
+
+  .hero { max-width: 68rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
+  .hero h1 {
+    font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700; font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1; margin: 0 0 1rem;
+    letter-spacing: -.01em;
+  }
+  .hero p { max-width: 40rem; margin: 0; color: var(--muted); }
+
+  .layout { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 4rem; display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 15rem 1fr; } }
+
+  aside.toc { font-size: .95rem; }
+  aside.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  aside.toc li { counter-increment: s; border-top: 1px solid var(--line); }
+  aside.toc a { display: block; padding: .45rem 0; text-decoration: none; color: var(--muted); }
+  aside.toc a::before { content: counter(s) ". "; color: var(--orange); font-weight: 600; }
+  aside.toc a:hover { color: var(--ink); }
+  @media (min-width: 900px) { aside.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); align-self: start; } }
+
+  article { max-width: 42rem; counter-reset: sec; }
+  article section { counter-increment: sec; padding-top: .5rem; margin-bottom: 2.25rem; }
+  article h2 {
+    font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-weight: 700;
+    font-size: 1.6rem; line-height: 1.2; margin: 0 0 .75rem;
+    display: flex; gap: .6rem; align-items: baseline;
+  }
+  article h2::before { content: counter(sec); color: var(--orange); min-width: 1.4rem; }
+  article h3 { font-size: 1.05rem; font-weight: 600; margin: 1.25rem 0 .35rem; }
+  article p, article li { margin: 0 0 .75rem; }
+  article ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+
+  .summary { background: var(--tint); border-left: 4px solid var(--orange); padding: 1rem 1.25rem; margin-bottom: 2.5rem; }
+  .summary p { margin: 0 0 .5rem; }
+  .summary p:last-child { margin: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; min-width: 32rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 1.25rem; color: var(--muted); font-size: .9rem; }
+  footer .inner { max-width: 68rem; margin: 0 auto; display: flex; gap: 1rem 1.5rem; flex-wrap: wrap; }
+</style>
+<style>
+  .home-hero { max-width: 68rem; margin: 0 auto; padding: 3.5rem 1.25rem 3rem; }
+  .home-hero h1 {
+    font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-weight: 700;
+    font-size: clamp(2.8rem, 10vw, 6rem); line-height: .95; letter-spacing: -.015em;
+    margin: 0 0 1.5rem; max-width: 14ch;
+  }
+  .home-hero p.lead { font-size: 1.2rem; max-width: 36rem; color: var(--muted); margin: 0 0 2rem; }
+  .badge { display: inline-block; background: var(--ink); color: var(--paper); padding: .7rem 1.1rem; font-weight: 600; border-radius: 6px; }
+  .how { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 4rem; display: grid; gap: 2rem; }
+  @media (min-width: 800px) { .how { grid-template-columns: repeat(3, 1fr); } }
+  .how div { border-top: 4px solid var(--orange); padding-top: 1rem; }
+  .how h2 { font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-size: 1.5rem; margin: 0 0 .5rem; }
+  .how p { margin: 0; color: var(--muted); }
+  .contact { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  .contact p { max-width: 40rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">Sport<span>Match</span></a>
+    <nav class="site" aria-label="Pages du site">
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="conditions.html">Conditions</a>
+      <a href="suppression-compte.html">Supprimer mon compte</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="home-hero">
+    <h1>Trouve ton partenaire de sport près de chez toi.</h1>
+    <p class="lead">SportMatch met en relation des sportifs selon leur sport, leur niveau, leurs disponibilités et la distance qui les sépare. Fini de courir, jouer ou s'entraîner seul.</p>
+    <span class="badge">Bientôt sur Google Play</span>
+  </section>
+
+  <section class="how" aria-label="Comment ça marche">
+    <div>
+      <h2>Choisis tes sports</h2>
+      <p>Indique ce que tu pratiques, ton niveau et quand tu es disponible.</p>
+    </div>
+    <div>
+      <h2>Trouve des partenaires</h2>
+      <p>Découvre les sportifs compatibles autour de toi et fais un match quand l'envie est réciproque.</p>
+    </div>
+    <div>
+      <h2>Organise la séance</h2>
+      <p>Discute dans l'app, fixe une séance ensemble, puis laisse une évaluation après.</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <p>SportMatch est une application éditée par Unchained. Une question ? Écris-nous à <a href="mailto:unchained.tn@gmail.com">unchained.tn@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <span>© 2026 Unchained</span>
+    <a href="index.html">Accueil</a>
+    <a href="confidentialite.html">Politique de confidentialité</a>
+    <a href="conditions.html">Conditions d'utilisation</a>
+    <a href="suppression-compte.html">Supprimer mon compte</a>
+    <a href="mailto:unchained.tn@gmail.com">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>

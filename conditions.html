@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conditions d'utilisation – SportMatch</title>
+<meta name="description" content="Conditions d'utilisation de l'application SportMatch, éditée par Unchained.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F8F5;
+    --ink: #16202A;
+    --muted: #55606B;
+    --line: #DCE0DA;
+    --orange: #F2641E;
+    --lime: #A8D530;
+    --tint: #EEF1EA;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #11171D; --ink: #E9EDE6; --muted: #A3ADB5;
+      --line: #2A333B; --tint: #182028;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #11171D; --ink: #E9EDE6; --muted: #A3ADB5;
+    --line: #2A333B; --tint: #182028;
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 1rem); }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Barlow", "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem; line-height: 1.65;
+  }
+  a { color: inherit; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 2px; }
+
+  header.top {
+    border-bottom: 6px solid var(--lime);
+    padding: 1.25rem 1.25rem 0;
+  }
+  .top-inner { max-width: 68rem; margin: 0 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1rem; }
+  .brand { font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+  .brand span { color: var(--orange); }
+  nav.site a { margin-left: 1rem; font-size: .95rem; color: var(--muted); }
+
+  .hero { max-width: 68rem; margin: 0 auto; padding: 3rem 1.25rem 2rem; }
+  .hero h1 {
+    font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif;
+    font-weight: 700; font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1; margin: 0 0 1rem;
+    letter-spacing: -.01em;
+  }
+  .hero p { max-width: 40rem; margin: 0; color: var(--muted); }
+
+  .layout { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem 4rem; display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .layout { grid-template-columns: 15rem 1fr; } }
+
+  aside.toc { font-size: .95rem; }
+  aside.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  aside.toc li { counter-increment: s; border-top: 1px solid var(--line); }
+  aside.toc a { display: block; padding: .45rem 0; text-decoration: none; color: var(--muted); }
+  aside.toc a::before { content: counter(s) ". "; color: var(--orange); font-weight: 600; }
+  aside.toc a:hover { color: var(--ink); }
+  @media (min-width: 900px) { aside.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); align-self: start; } }
+
+  article { max-width: 42rem; counter-reset: sec; }
+  article section { counter-increment: sec; padding-top: .5rem; margin-bottom: 2.25rem; }
+  article h2 {
+    font-family: "Barlow Semi Condensed", "Arial Narrow", sans-serif; font-weight: 700;
+    font-size: 1.6rem; line-height: 1.2; margin: 0 0 .75rem;
+    display: flex; gap: .6rem; align-items: baseline;
+  }
+  article h2::before { content: counter(sec); color: var(--orange); min-width: 1.4rem; }
+  article h3 { font-size: 1.05rem; font-weight: 600; margin: 1.25rem 0 .35rem; }
+  article p, article li { margin: 0 0 .75rem; }
+  article ul { padding-left: 1.2rem; margin: 0 0 1rem; }
+
+  .summary { background: var(--tint); border-left: 4px solid var(--orange); padding: 1rem 1.25rem; margin-bottom: 2.5rem; }
+  .summary p { margin: 0 0 .5rem; }
+  .summary p:last-child { margin: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; min-width: 32rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .6rem; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+
+  footer { border-top: 1px solid var(--line); padding: 1.5rem 1.25rem; color: var(--muted); font-size: .9rem; }
+  footer .inner { max-width: 68rem; margin: 0 auto; display: flex; gap: 1rem 1.5rem; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html">Sport<span>Match</span></a>
+    <nav class="site" aria-label="Pages du site">
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="conditions.html">Conditions</a>
+      <a href="suppression-compte.html">Supprimer mon compte</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Conditions d'utilisation</h1>
+  <p>Dernière mise à jour : 27 septembre 2026. En créant un compte SportMatch, vous acceptez ces conditions.</p>
+</div>
+
+<div class="layout">
+  <aside class="toc" aria-label="Sommaire">
+    <ol>
+      <li><a href="#service">Le service</a></li>
+      <li><a href="#acces">Conditions d'accès</a></li>
+      <li><a href="#compte">Votre compte</a></li>
+      <li><a href="#regles">Règles de conduite</a></li>
+      <li><a href="#rencontres">Rencontres et sécurité</a></li>
+      <li><a href="#signalement">Signalement</a></li>
+      <li><a href="#pro">Abonnement Pro</a></li>
+      <li><a href="#suspension">Suspension</a></li>
+      <li><a href="#responsabilite">Responsabilité</a></li>
+      <li><a href="#propriete">Propriété</a></li>
+      <li><a href="#modifs">Modifications</a></li>
+      <li><a href="#droit">Droit applicable</a></li>
+    </ol>
+  </aside>
+
+  <article>
+    <section id="service">
+      <h2>Le service</h2>
+      <p>SportMatch, édité par <strong>Unchained</strong>, permet de trouver des partenaires de sport, d'échanger avec eux et d'organiser des séances. L'application est fournie en l'état et peut évoluer.</p>
+    </section>
+
+    <section id="acces">
+      <h2>Conditions d'accès</h2>
+      <p>Vous devez avoir 18 ans ou plus pour utiliser SportMatch. Vous ne pouvez avoir qu'un seul compte, et vous ne devez pas avoir été exclu du service auparavant.</p>
+    </section>
+
+    <section id="compte">
+      <h2>Votre compte</h2>
+      <p>Vous êtes responsable des informations de votre profil, qui doivent être exactes et vous concerner. Vous êtes aussi responsable de la confidentialité de vos identifiants et de l'activité de votre compte.</p>
+    </section>
+
+    <section id="regles">
+      <h2>Règles de conduite</h2>
+      <p>Sur SportMatch, il est interdit de :</p>
+      <ul>
+        <li>harceler, menacer, insulter ou discriminer d'autres utilisateurs ;</li>
+        <li>publier des contenus sexuels, violents, haineux ou illégaux ;</li>
+        <li>utiliser les photos ou l'identité d'une autre personne ;</li>
+        <li>utiliser l'app à des fins commerciales, publicitaires ou d'arnaque ;</li>
+        <li>contourner les limites techniques du service ou tenter d'accéder aux données d'autres utilisateurs.</li>
+      </ul>
+    </section>
+
+    <section id="rencontres">
+      <h2>Rencontres et sécurité</h2>
+      <p>SportMatch met des personnes en relation mais ne vérifie pas l'identité de chaque utilisateur. Pour vos premières séances, retrouvez-vous dans un lieu public et prévenez un proche.</p>
+      <p>La pratique sportive comporte des risques. Vous restez seul responsable de votre condition physique, de votre équipement et de votre comportement pendant les séances.</p>
+    </section>
+
+    <section id="signalement">
+      <h2>Signalement</h2>
+      <p>Vous pouvez signaler un utilisateur ou un contenu depuis l'application, ou en écrivant à <a href="mailto:unchained.tn@gmail.com">unchained.tn@gmail.com</a>. Nous examinons chaque signalement et pouvons retirer un contenu ou suspendre un compte.</p>
+    </section>
+
+    <section id="pro">
+      <h2>Abonnement Pro</h2>
+      <p>Certaines fonctions sont réservées aux abonnés Pro. L'abonnement est payé via Google Play et se renouvelle automatiquement jusqu'à sa résiliation.</p>
+      <p>Vous pouvez le résilier à tout moment depuis Google Play. Il reste actif jusqu'à la fin de la période payée. Les remboursements suivent les règles de Google Play.</p>
+      <p>Unchained peut offrir un accès Pro gratuit et temporaire, notamment via des codes promotionnels ou le parrainage. Ces avantages n'ont pas de valeur monétaire et ne peuvent pas être échangés.</p>
+    </section>
+
+    <section id="suspension">
+      <h2>Suspension et résiliation</h2>
+      <p>En cas de non-respect de ces conditions, nous pouvons suspendre ou supprimer votre compte, sans remboursement d'un abonnement en cours si la faute est grave. Vous pouvez supprimer votre compte à tout moment : voir <a href="suppression-compte.html">Supprimer mon compte</a>.</p>
+    </section>
+
+    <section id="responsabilite">
+      <h2>Responsabilité</h2>
+      <p>Unchained n'est pas responsable du comportement des utilisateurs, ni de ce qui se passe lors des rencontres et séances organisées via l'application. Nous faisons notre possible pour que le service fonctionne correctement, sans pouvoir garantir une disponibilité permanente.</p>
+    </section>
+
+    <section id="propriete">
+      <h2>Propriété</h2>
+      <p>L'application, son nom, son logo et son design appartiennent à Unchained. Vous restez propriétaire des contenus que vous publiez, et vous nous autorisez à les afficher dans l'application le temps de leur publication.</p>
+    </section>
+
+    <section id="modifs">
+      <h2>Modifications</h2>
+      <p>Nous pouvons modifier ces conditions. En cas de changement important, nous vous en informerons dans l'application. Continuer à utiliser SportMatch vaut acceptation des nouvelles conditions.</p>
+    </section>
+
+    <section id="droit">
+      <h2>Droit applicable</h2>
+      <p>Ces conditions sont soumises au droit tunisien. En cas de litige, nous chercherons d'abord une solution amiable ; à défaut, les tribunaux de Tunis seront compétents, sous réserve des règles protectrices applicables aux consommateurs.</p>
+      <p>Contact : <a href="mailto:unchained.tn@gmail.com">unchained.tn@gmail.com</a>.</p>
+    </section>
+  </article>
+</div>
+
+<footer>
+  <div class="inner">
+    <span>© 2026 Unchained</span>
+    <a href="index.html">Accueil</a>
+    <a href="confidentialite.html">Politique de confidentialité</a>
+    <a href="conditions.html">Conditions d'utilisation</a>
+    <a href="suppression-compte.html">Supprimer mon compte</a>
+    <a href="mailto:unchained.tn@gmail.com">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
